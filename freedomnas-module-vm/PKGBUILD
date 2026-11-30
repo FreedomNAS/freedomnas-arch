@@ -1,14 +1,14 @@
 # Maintainer: FreedomNAS Team <dev@freedomnas.io>
 pkgbase=freedomnas-module-vm
 pkgname=(freedomnas-module-vm freedomnas-module-vm-openrc freedomnas-module-vm-dinit freedomnas-module-vm-runit freedomnas-module-vm-s6)
-_repo=freedomnas-module-vm
+_repo=freedomnas-vm
 _basever=0.1.0
 _ref=${FREEDOMNAS_REF:-dev}
 pkgver=0.1.0
 pkgrel=1
 pkgdesc="Virtual machines for FreedomNAS: libvirt on Linux, QEMU with NVMM on FreeBSD"
 arch=('any')
-url="https://github.com/FreedomNAS/freedomnas-module-vm"
+url="https://github.com/FreedomNAS/freedomnas-vm"
 license=('MPL-2.0')
 depends=('freedomnas-core>0.9.12' 'freedomnas-webui>0.9.12' 'qemu-base' 'libvirt' 'edk2-ovmf' 'dnsmasq')
 makedepends=(git)

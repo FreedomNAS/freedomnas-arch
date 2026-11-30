@@ -75,8 +75,11 @@ jobs:
       # yet is left out of main. FREEDOMNAS_REF is the module's ref here.
       - name: Build the community modules
         run: |
-          for repo in freedomnas-containers freedomnas-proxy; do
-            pkg="freedomnas-module-${repo#freedomnas-}"
+          for repo in freedomnas-containers freedomnas-proxy freedomnas-module-vm; do
+            case "$repo" in
+              freedomnas-module-*) pkg="$repo" ;;
+              *) pkg="freedomnas-module-${repo#freedomnas-}" ;;
+            esac
             ref=dev
             if [ "$REF" = main ]; then
               ref="$(git ls-remote --tags --refs "$ORG_URL/$repo.git" 'v*' \

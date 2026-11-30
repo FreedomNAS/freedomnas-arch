@@ -90,7 +90,7 @@ is a new `pkgver` of `freedomnas-keyring` (its files are made with
 `.github/workflows/publish-packages.yml` does the same, with the
 organization secret `ARCH_SIGNING_KEY` (the armored private key), in four
 jobs. `packages` builds the five FreedomNAS packages, the community modules
-(`freedomnas-module-containers`, `freedomnas-module-proxy`, each from its
+(`freedomnas-module-containers`, `freedomnas-module-proxy`, `freedomnas-module-vm`, each from its
 own `dev` branch, or its newest tag on `main`), and `topgrade`,
 `zfs-openrc` and `zfs-dinit`, and `caddy-bin` with `caddy-openrc`,
 `caddy-dinit`, `caddy-runit` (Caddy for Artix, which packages none:

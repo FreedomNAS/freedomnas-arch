@@ -43,7 +43,7 @@ package() {
     cd "${srcdir}/${pkgname}"
 
     install -d "${pkgdir}/usr/lib/freedomnas/webui"
-    cp -r api frontend websocket "${pkgdir}/usr/lib/freedomnas/webui/"
+    cp -r api cli frontend websocket "${pkgdir}/usr/lib/freedomnas/webui/"
     echo "${pkgver}" > "${pkgdir}/usr/lib/freedomnas/webui/VERSION"
 
     # firstboot.sh and supervisor.sh are shared verbatim with the image
@@ -54,6 +54,9 @@ package() {
         "${pkgdir}/usr/lib/freedomnas/webui/bin/firstboot.sh"
     ln -sf ../../profiles/assets/supervisor.sh \
         "${pkgdir}/usr/lib/freedomnas/webui/bin/supervisor.sh"
+    install -m 755 bin/fnas-cli "${pkgdir}/usr/lib/freedomnas/webui/bin/fnas-cli"
+    install -d "${pkgdir}/usr/bin"
+    ln -sf ../lib/freedomnas/webui/bin/fnas-cli "${pkgdir}/usr/bin/fnas-cli"
 
     if [ -f LICENSE ]; then install -Dm 644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"; fi
     if [ -f README.md ]; then install -Dm 644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"; fi

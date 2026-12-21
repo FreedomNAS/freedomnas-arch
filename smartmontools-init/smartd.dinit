@@ -1,0 +1,5 @@
+type            = process
+command         = /bin/sh -c '[ -r /etc/conf.d/smartd ] && . /etc/conf.d/smartd; exec /usr/bin/smartd -n $SMARTD_ARGS'
+smooth-recovery = true
+after           = local.target
+before          = login.target

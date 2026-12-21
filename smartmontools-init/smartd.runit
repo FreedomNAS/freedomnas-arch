@@ -1,0 +1,3 @@
+#!/bin/sh
+[ -r /etc/conf.d/smartd ] && . /etc/conf.d/smartd
+exec smartd -n $SMARTD_ARGS 2>&1

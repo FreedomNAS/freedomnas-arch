@@ -96,9 +96,9 @@ jobs:
             sed -i "s|https://codeberg.org/sarahmeow86/|https://github.com/sarahmeow86/|" "$repo/PKGBUILD"
           done
 
-      - name: Build the keyring, topgrade, Caddy and lego for Artix and the ZFS service scripts if not published yet
+      - name: Build the keyring, topgrade, Caddy and lego for Artix, the ZFS and smartd service scripts if not published yet
         run: |
-          for pkg in freedomnas-keyring topgrade caddy-bin lego-bin zfs-openrc zfs-dinit; do
+          for pkg in freedomnas-keyring topgrade caddy-bin lego-bin zfs-openrc zfs-dinit smartmontools-init; do
             sh bin/is-published.sh "$pkg" || sh bin/build-inside.sh 1000 "$PWD/$pkg" "$PWD/out" "$PWD/work/$pkg"
           done
 

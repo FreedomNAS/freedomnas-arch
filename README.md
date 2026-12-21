@@ -96,7 +96,11 @@ own `dev` branch, or its newest tag on `main`), and `topgrade`,
 `caddy-dinit`, `caddy-runit` (Caddy for Artix, which packages none:
 upstream's static build and a service per init, for the reverse proxy
 module), and `lego-bin` (lego for Artix, upstream's static build, for the
-proxy's Let's Encrypt certificates) when `bin/is-published.sh` does not find
+proxy's Let's Encrypt certificates), and `smartmontools-init` with
+`smartmontools-openrc`, `smartmontools-dinit`, `smartmontools-runit`,
+`smartmontools-s6` (smartd for Artix, whose smartmontools has no service
+script for any init; each reads `SMARTD_ARGS` from `/etc/conf.d/smartd`)
+when `bin/is-published.sh` does not find
 their version in the channel. `kernel-check` asks the same of
 linux-freedomnas, and `kernel` builds it only when it is missing, with its
 ccache kept by `actions/cache`. `publish` runs once at the end with what the

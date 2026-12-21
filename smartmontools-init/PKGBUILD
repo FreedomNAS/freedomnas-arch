@@ -1,0 +1,39 @@
+# Maintainer: FreedomNAS Team <dev@freedomnas.io>
+# smartd for Artix, whose smartmontools ships no service script for any init
+# (Arch has the systemd unit). Each script reads SMARTD_ARGS from
+# /etc/conf.d/smartd when it exists, as Arch's unit does.
+pkgbase=smartmontools-init
+pkgname=(smartmontools-openrc smartmontools-dinit smartmontools-runit smartmontools-s6)
+pkgver=1.0
+pkgrel=1
+pkgdesc="Service scripts for smartd"
+arch=('any')
+url="https://github.com/FreedomNAS/freedomnas-arch"
+license=('GPL-3.0-or-later')
+source=(smartd.openrc smartd.dinit smartd.runit smartd.s6)
+sha256sums=(SKIP SKIP SKIP SKIP)
+
+package_smartmontools-openrc() {
+    pkgdesc="OpenRC service script for smartd"
+    depends=('openrc' 'smartmontools')
+    install -Dm755 "$srcdir/smartd.openrc" "$pkgdir/etc/init.d/smartd"
+}
+
+package_smartmontools-dinit() {
+    pkgdesc="dinit service for smartd"
+    depends=('dinit' 'smartmontools')
+    install -Dm644 "$srcdir/smartd.dinit" "$pkgdir/etc/dinit.d/smartd"
+}
+
+package_smartmontools-runit() {
+    pkgdesc="runit service for smartd"
+    depends=('runit' 'smartmontools')
+    install -Dm755 "$srcdir/smartd.runit" "$pkgdir/etc/runit/sv/smartd/run"
+}
+
+package_smartmontools-s6() {
+    pkgdesc="s6 service for smartd"
+    depends=('s6' 'smartmontools')
+    install -Dm755 "$srcdir/smartd.s6" "$pkgdir/etc/s6/sv/smartd/run"
+    echo longrun | install -Dm644 /dev/stdin "$pkgdir/etc/s6/sv/smartd/type"
+}

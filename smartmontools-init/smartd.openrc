@@ -1,0 +1,20 @@
+#!/usr/bin/openrc-run
+
+description="Self-Monitoring, Analysis and Reporting Technology daemon"
+command="/usr/bin/smartd"
+command_args="${SMARTD_ARGS}"
+command_args_foreground="-n"
+supervisor="supervise-daemon"
+extra_started_commands="reload"
+
+depend() {
+	need localmount
+	use logger
+	after bootmisc
+}
+
+reload() {
+	ebegin "Reloading ${RC_SVCNAME}"
+	supervise-daemon "${RC_SVCNAME}" --signal HUP
+	eend $?
+}

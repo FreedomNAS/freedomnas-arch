@@ -1,8 +1,8 @@
 # Maintainer: FreedomNAS Team <dev@freedomnas.io>
 pkgname=freedomnas-webui
-_basever=0.9.21
+_basever=1.0.0
 _ref=${FREEDOMNAS_REF:-dev}
-pkgver=0.9.21
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="FreedomNAS WebUI — FastAPI appliance interface"
 arch=('any')
